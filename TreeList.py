@@ -26,7 +26,7 @@ class AVLNode:
             self.height = -1
             self.size = 0
         else:
-            # Real node: height 0, size 1,pointintg to the shared virtual node for children and parent if not provided
+            # Real node: height 0, size 1,pointintg to the shared virtual node for children and parent
             virtual = senteniel if senteniel is not None else self
             self.left = virtual
             self.right = virtual
