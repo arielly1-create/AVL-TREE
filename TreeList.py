@@ -16,15 +16,24 @@ signatures and fields. You may add helper methods and fields.
 class AVLNode:
     """A real AVL node or the shared virtual node."""
 
-    def __init__(self, value: str | None):
+    def __init__(self, value: str | None, senteniel: "AVLNode" | None = None, parent: "AVLNode" | None = None):
         """Store value and initialize the node's links, height, and size."""
         self.value = value
-        self.left = None
-        self.right = None
-        self.parent = None
-        self.height = -1
-        self.size = 0
-        # TODO Set the links, height, and size for your real and virtual nodes.
+        if value is None:
+            # Shared virtual (sentinel) node: height -1, size 0, self-referential children.
+            self.left = self
+            self.right = self
+            self.parent = None
+            self.height = -1
+            self.size = 0
+        else:
+            # Real node: height 0, size 1,pointintg to the shared virtual node for children and parent if not provided
+            virtual = senteniel if senteniel is not None else self
+            self.left = virtual
+            self.right = virtual
+            self.parent = parent if parent is not None else virtual
+            self.height = 0
+            self.size = 1
 
     def is_real_node(self) -> bool:
         """Return True for a real node and False for the virtual node."""
