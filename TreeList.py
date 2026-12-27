@@ -14,23 +14,20 @@ signatures and fields. You may add helper methods and fields.
 
 
 class AVLNode:
-    """A real AVL node or the shared virtual node."""
-    def __init__(self, value: str | None, senteniel: "AVLNode" | None = None, parent: "AVLNode" | None = None):
+    """A real AVL node or the shared virtual node.
+     Pre:
+        value is a str for a real node, or None for the shared virtual node.
+    """
+    def __init__(self, value: str | None):
         """Store value and initialize the node's links, height, and size."""
         self.value = value
+        self.left: "AVLNode | None" = None
+        self.right: "AVLNode | None" = None
+        self.parent: "AVLNode | None" = None
         if value is None:
-            # Shared virtual (sentinel) node: height -1, size 0, self-referential children.
-            self.left = self
-            self.right = self
-            self.parent = None
             self.height = -1
             self.size = 0
         else:
-            # Real node: height 0, size 1,pointintg to the shared virtual node for children and parent
-            virtual = senteniel if senteniel is not None else self
-            self.left = virtual
-            self.right = virtual
-            self.parent = parent if parent is not None else virtual
             self.height = 0
             self.size = 1
 
