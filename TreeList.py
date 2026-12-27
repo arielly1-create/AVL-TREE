@@ -15,7 +15,6 @@ signatures and fields. You may add helper methods and fields.
 
 class AVLNode:
     """A real AVL node or the shared virtual node."""
-
     def __init__(self, value: str | None, senteniel: "AVLNode" | None = None, parent: "AVLNode" | None = None):
         """Store value and initialize the node's links, height, and size."""
         self.value = value
@@ -37,7 +36,7 @@ class AVLNode:
 
     def is_real_node(self) -> bool:
         """Return True for a real node and False for the virtual node."""
-        pass
+        return self.value is not None
 
 
 class TreeList:
